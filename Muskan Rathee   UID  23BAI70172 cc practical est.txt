@@ -1,0 +1,85 @@
+//// Muskan Rathee // // UID : 23BAI70172
+
+
+///////************************question 1 trapping rainwater****************************//////
+
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int left = 0;
+        int right = height.size()-1;
+        int  max_left = INT_MIN;//keep the two pointers
+        int max_right = INT_MIN;
+        int water = 0;
+        while(left<right){ //to keep in bound
+            if(height[left]<height[right]){ //if(left is smaller cauz at every index we have to check the 
+                                                //minimum of its left and right greater )
+                if(height[left]>=max_left){  //took the height is it greater then the max_left
+                                              //then update the max[left]
+                    max_left = height[left];
+                    
+                }
+                else{
+                    water += max_left - height[left]; //else add the water max_left-height;
+                }
+                left++;   //move pointer
+
+            }
+            else{
+                
+                    if(height[right]>=max_right){       //if right is greeter is it gratere tehn teh max right
+                         max_right = height[right];    //upate if greater 
+                    }
+                
+                else{
+                    water += max_right - height[right]; // else add water
+                }
+                right--; //move pointer
+            
+            }
+           
+        }
+        return water;  //return water
+    }
+};
+
+
+
+////////////////**************************question 2 House Robber 11 ***********************************/////
+
+class Solution {
+public:
+    int solve(vector<int>& nums) {
+        int n = nums.size();
+
+        int prev2 = 0;//money from two steps ago
+        int prev1 = nums[0];//money from one step ago
+
+        for(int i = 1;i<n;i++){
+           int incl = prev2 + nums[i]; //including add num in the prev2
+           int excl = prev1 + 0;  //otherise just before element added .. so nothing to add add 0
+
+           int ans = max(incl,excl);
+           prev2 = prev1;
+           prev1 = ans;
+        }
+        return prev1;
+    }
+    int rob(vector<int>& nums) {
+        int n = nums.size();
+        if(n==1){
+            return nums[0];
+        }
+
+        vector<int> first,second;//make two arrays for removing the clash condition of first and last
+        for(int i = 0;i<n;i++){
+            if(i!=n-1){
+                first.push_back(nums[i]); //except last add all
+            }
+            if(i!=0){
+                second.push_back(nums[i]);//except first add all
+            }
+        }
+        return max(solve(first),solve(second));
+    }
+};
